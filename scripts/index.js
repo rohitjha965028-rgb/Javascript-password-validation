@@ -1,45 +1,30 @@
 const passwordInput = document.querySelector(".password-field input");
 const eyeIcon = document.querySelector(".eye-icon");
-const circleIcon = document.querySelectorAll(".circle-icon");
+const circleIcons = document.querySelectorAll(".circle-icon");
 
-passwordInput.addEventListener("keyup", function()
-{
+const ICONS = {
+  check: "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg",
+  circle: "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg",
+  eye: "https://kshitizrohilla.github.io/javascript-password-validation/icons/eye-solid.svg",
+  eyeSlash: "https://kshitizrohilla.github.io/javascript-password-validation/icons/eye-slash-solid.svg"
+};
+
+passwordInput.addEventListener("keyup", function() {
   const password = this.value;
-  if(password.length >= 8) circleIcon[0].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg";
-  else circleIcon[0].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg";
 
-  if(/[a-z]/.test(password)) circleIcon[1].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg";
-  else circleIcon[1].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg";
+  const toggleIcon = (index, condition) => {
+    circleIcons[index].src = condition ? ICONS.check : ICONS.circle;
+  };
 
-  if(/[A-Z]/.test(password)) circleIcon[2].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg";
-  else circleIcon[2].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg";
-
-  function hasSpecialCharacter(password)
-  {
-    const specialCharacters = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '_', '+', '=', '{', '}', '[', ']', ':', ';', '<', '>', '.', ',', '?', '/', '|', '\\', '\'', '\"', '`', '~'];
-    for(let i = 0; i < password.length; i++)
-    {
-      if(specialCharacters.includes(password[i])) return true;
-    }
-    return false;
-  }
-  if(hasSpecialCharacter(password)) circleIcon[3].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg";
-  else circleIcon[3].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg";
-
-  if(/[0-9]/.test(password)) circleIcon[4].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/check-solid.svg";
-  else circleIcon[4].src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/circle-solid.svg";
+  toggleIcon(0, password.length >= 8);
+  toggleIcon(1, /[a-z]/.test(password));
+  toggleIcon(2, /[A-Z]/.test(password));
+  toggleIcon(3, /[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/`~]/.test(password));
+  toggleIcon(4, /[0-9]/.test(password));
 });
 
-eyeIcon.addEventListener("click", () => 
-{
-  if(passwordInput.type === "password")
-  {
-    passwordInput.type = "text";
-    eyeIcon.src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/eye-slash-solid.svg";
-  }
-  else
-  {
-    passwordInput.type = "password";
-    eyeIcon.src = "https://kshitizrohilla.github.io/javascript-password-validation/icons/eye-solid.svg";
-  }
+eyeIcon.addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+  eyeIcon.src = isPassword ? ICONS.eyeSlash : ICONS.eye;
 });
