@@ -6,7 +6,7 @@
   "author": "Rohit Jha <rohitjha965028@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
